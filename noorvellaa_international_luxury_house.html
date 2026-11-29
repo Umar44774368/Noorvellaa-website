@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOORVELLAA | Timeless Objects &amp; Bespoke Editions</title>
+  <meta name="description" content="Noorvellaa crafts enduring, small-batch luxury objects defined by architectural restraint, traceable raw materials, and insured global delivery." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Crisp Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration for Exact Brand Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noor: {
+              white: '#FFFFFF',
+              alabaster: '#F9F8F6',
+              charcoal: '#1A1A1A',
+              muted: '#5C5A55',
+              border: '#E8E5DF',
+              gold: '#B89758',
+              goldDark: '#9A7C43'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          letterSpacing: {
+            brand: '0.28em',
+            wideLabel: '0.18em'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle refinements for quiet luxury editorial feel */
+    body {
+      background-color: #FFFFFF;
+      color: #1A1A1A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #B89758;
+      color: #FFFFFF;
+    }
+
+    /* Subtle hover zoom transition for curated product frames */
+    .edition-zoom {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .edition-zoom {
+      transform: scale(1.045);
+    }
+
+    /* Underline hover animation for editorial navigation links */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 1px;
+      background-color: #B89758;
+      transition: width 0.35s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-noor-white text-noor-charcoal overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. STICKY MINIMALIST HEADER
+       ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full bg-noor-white/95 backdrop-blur-md border-b border-noor-border transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Brand Wordmark (Left) -->
+      <a href="#top" class="inline-flex items-center focus:outline-none group" aria-label="Noorvellaa Home">
+        <span class="font-serif text-2xl sm:text-[26px] font-medium tracking-brand text-noor-charcoal group-hover:text-noor-gold transition-colors duration-300">
+          NOORVELLAA
+        </span>
+      </a>
+
+      <!-- Center Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-wideLabel font-medium text-noor-charcoal/85" aria-label="Primary Navigation">
+        <a href="#collections" class="nav-link hover:text-noor-charcoal transition-colors">Collections</a>
+        <a href="#our-standard" class="nav-link hover:text-noor-charcoal transition-colors">Our Standard</a>
+        <a href="#global-delivery" class="nav-link hover:text-noor-charcoal transition-colors">Global Delivery</a>
+        <a href="#contact" class="nav-link hover:text-noor-charcoal transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action CTA & Mobile Hamburger -->
+      <div class="flex items-center gap-4">
+        <button
+          type="button"
+          onclick="openAcquisitionModal('General Bespoke Inquiry', 'Private Consultation')"
+          class="hidden sm:inline-flex items-center justify-center rounded-md bg-noor-charcoal text-noor-white px-5 py-2.5 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-noor-gold focus:ring-offset-2"
+        >
+          Acquire Piece
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-md text-noor-charcoal hover:bg-noor-alabaster transition-colors focus:outline-none"
+        >
+          <!-- Hamburger Icon -->
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" />
+          </svg>
+          <!-- Close Icon -->
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-noor-white border-b border-noor-border px-6 pt-4 pb-8 transition-all duration-300">
+      <nav class="flex flex-col space-y-5 text-xs uppercase tracking-wideLabel font-medium text-noor-charcoal" aria-label="Mobile Navigation">
+        <a href="#collections" class="mobile-nav-link py-1.5 border-b border-noor-alabaster hover:text-noor-gold transition-colors">Collections</a>
+        <a href="#our-standard" class="mobile-nav-link py-1.5 border-b border-noor-alabaster hover:text-noor-gold transition-colors">Our Standard</a>
+        <a href="#global-delivery" class="mobile-nav-link py-1.5 border-b border-noor-alabaster hover:text-noor-gold transition-colors">Global Delivery</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 border-b border-noor-alabaster hover:text-noor-gold transition-colors">Contact</a>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openAcquisitionModal('General Bespoke Inquiry', 'Private Consultation')"
+            class="w-full rounded-md bg-noor-charcoal text-noor-white py-3.5 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors"
+          >
+            Acquire Piece
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =====================================================================
+         2. HERO SECTION (Architectural Whitespace & High-Appeal CTA)
+         ===================================================================== -->
+    <section class="relative bg-noor-white pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- Editorial Copy & Primary CTA (7 Columns) -->
+          <div class="lg:col-span-7 text-left">
+            <p class="inline-flex items-center gap-3 text-[11px] uppercase tracking-brand text-noor-gold font-medium mb-6">
+              <span class="w-8 h-[1px] bg-noor-gold"></span>
+              Geneva &bull; Dubai &bull; New York
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-noor-charcoal leading-[1.08] tracking-tight mb-7">
+              Quiet Permanence, Crafted Without Compromise.
+            </h1>
+
+            <p class="text-base sm:text-lg text-noor-muted font-light leading-relaxed max-w-xl mb-10">
+              Small-batch horological instruments, full-grain saddle leather ateliers, and architectural home objects—numbered, certified, and delivered insured worldwide.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6">
+              <a
+                href="#collections"
+                class="inline-flex items-center justify-center gap-3 rounded-md bg-noor-charcoal text-noor-white px-8 py-4 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300 shadow-sm"
+              >
+                <span>Explore The Collection</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#our-standard"
+                class="inline-flex items-center justify-center rounded-md border border-noor-border bg-transparent text-noor-charcoal px-7 py-4 text-xs uppercase tracking-wideLabel font-medium hover:border-noor-charcoal transition-colors duration-300"
+              >
+                Our Craft Standard
+              </a>
+            </div>
+          </div>
+
+          <!-- Curated Minimalist Visual Craftsmanship Frame (5 Columns) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-lg bg-noor-alabaster border border-noor-border p-8 sm:p-12 overflow-hidden">
+              <!-- Subtle Corner Registry Markings -->
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-wideLabel text-noor-muted mb-8">
+                <span>Atelier Archive</span>
+                <span class="text-noor-gold font-medium">No. 01 — 2026</span>
+              </div>
+
+              <!-- Bespoke Architectural & Horological Geometric Artwork (Pure SVG) -->
+              <div class="aspect-[4/5] w-full flex items-center justify-center relative">
+                <svg viewBox="0 0 360 440" class="w-full h-full max-w-[300px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Noorvellaa Architectural Chronograph & Monolith Illustration">
+                  <!-- Soft Alabaster & Warm Stone Backdrop Plinth -->
+                  <rect x="48" y="34" width="264" height="372" rx="4" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.2" />
+                  <rect x="64" y="50" width="232" height="340" rx="2" stroke="#B89758" stroke-opacity="0.35" stroke-width="0.8" />
+                  
+                  <!-- Architectural Plinth Pedestal -->
+                  <path d="M105 342H255L268 366H92L105 342Z" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1" />
+                  <line x1="92" y1="366" x2="268" y2="366" stroke="#B89758" stroke-width="1.5" />
+
+                  <!-- Minimalist Monolith Chronometer Ring -->
+                  <circle cx="180" cy="195" r="86" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1.4" />
+                  <circle cx="180" cy="195" r="76" stroke="#B89758" stroke-width="1" />
+                  <circle cx="180" cy="195" r="64" stroke="#E8E5DF" stroke-width="0.8" stroke-dasharray="2 4" />
+
+                  <!-- Cardinal Index Markers -->
+                  <line x1="180" y1="123" x2="180" y2="134" stroke="#1A1A1A" stroke-width="1.5" />
+                  <line x1="180" y1="256" x2="180" y2="267" stroke="#1A1A1A" stroke-width="1.5" />
+                  <line x1="108" y1="195" x2="119" y2="195" stroke="#1A1A1A" stroke-width="1.5" />
+                  <line x1="241" y1="195" x2="252" y2="195" stroke="#1A1A1A" stroke-width="1.5" />
+
+                  <!-- Precision Hands -->
+                  <line x1="180" y1="195" x2="180" y2="144" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="180" y1="195" x2="218" y2="214" stroke="#B89758" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="180" cy="195" r="4" fill="#1A1A1A" />
+                  <circle cx="180" cy="195" r="1.5" fill="#B89758" />
+
+                  <!-- Center Axis Support Stem -->
+                  <line x1="180" y1="281" x2="180" y2="342" stroke="#1A1A1A" stroke-width="1.2" />
+                  <rect x="164" y="334" width="32" height="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1" />
+
+                  <!-- Subtle Caption Inside Plate -->
+                  <text x="180" y="96" text-anchor="middle" fill="#5C5A55" font-family="Plus Jakarta Sans, sans-serif" font-size="8" letter-spacing="3">CALIBRE N-01</text>
+                  <text x="180" y="315" text-anchor="middle" fill="#B89758" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="2">SWISS &amp; MILANESE CRAFT</text>
+                </svg>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-noor-border flex items-center justify-between text-xs text-noor-muted">
+                <span>Individually Serialized</span>
+                <span class="text-noor-charcoal font-medium">Certificate Included</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TRUST STRIP (Warm Alabaster #F9F8F6, 4 Minimalist Line Icons)
+         ===================================================================== -->
+    <section aria-label="Noorvellaa Guarantees" class="bg-noor-alabaster border-y border-noor-border py-10 sm:py-12">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          
+          <!-- Trust Pillar 1 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-noor-white border border-noor-border flex items-center justify-center shrink-0 text-noor-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xs uppercase tracking-wideLabel font-semibold text-noor-charcoal mb-1">100% Authentic Quality</h2>
+              <p class="text-xs text-noor-muted leading-relaxed">Hallmarked materials with serialized provenance dossier.</p>
+            </div>
+          </div>
+
+          <!-- Trust Pillar 2 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-noor-white border border-noor-border flex items-center justify-center shrink-0 text-noor-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xs uppercase tracking-wideLabel font-semibold text-noor-charcoal mb-1">Express USA / EU / Gulf</h2>
+              <p class="text-xs text-noor-muted leading-relaxed">Insured armored air courier with DDP customs clearance.</p>
+            </div>
+          </div>
+
+          <!-- Trust Pillar 3 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-noor-white border border-noor-border flex items-center justify-center shrink-0 text-noor-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xs uppercase tracking-wideLabel font-semibold text-noor-charcoal mb-1">Encrypted Advance Checkout</h2>
+              <p class="text-xs text-noor-muted leading-relaxed">Bank-grade 256-bit settlement &amp; wire escrow protection.</p>
+            </div>
+          </div>
+
+          <!-- Trust Pillar 4 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-md bg-noor-white border border-noor-border flex items-center justify-center shrink-0 text-noor-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xs uppercase tracking-wideLabel font-semibold text-noor-charcoal mb-1">Dedicated Concierge</h2>
+              <p class="text-xs text-noor-muted leading-relaxed">Direct private client advisor from reservation to delivery.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. FEATURED SHOWCASE GRID ("Curated Editions" - 3 Columns)
+         ===================================================================== -->
+    <section id="collections" class="py-24 sm:py-32 bg-noor-white">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-brand text-noor-gold font-medium mb-3">
+              Curated Editions
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-noor-charcoal tracking-tight">
+              Objects of Enduring Form
+            </h2>
+          </div>
+          <p class="text-sm text-noor-muted max-w-md leading-relaxed">
+            Released in strictly numbered series. Each piece undergoes a 42-point inspection prior to dispatch from our Geneva and Milan vaults.
+          </p>
+        </div>
+
+        <!-- 3-Column Product/Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+
+          <!-- EDITION 01 -->
+          <article class="group flex flex-col justify-between bg-noor-white border border-noor-border rounded-lg overflow-hidden transition-shadow duration-500 hover:shadow-lg">
+            <div>
+              <!-- Image / Bespoke Studio Frame -->
+              <div class="relative aspect-[4/4] bg-noor-alabaster overflow-hidden flex items-center justify-center p-10 border-b border-noor-border">
+                <span class="absolute top-4 left-4 text-[10px] uppercase tracking-wideLabel bg-noor-white/90 text-noor-charcoal px-3 py-1 rounded border border-noor-border">
+                  Edition I &bull; Florence
+                </span>
+                <div class="edition-zoom w-full h-full flex items-center justify-center">
+                  <!-- Minimalist Architectural Weekender / Saddle Trunk Vector -->
+                  <svg viewBox="0 0 280 240" class="w-full h-full max-w-[220px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Aurelia Weekender Trunk">
+                    <!-- Handle Arch -->
+                    <path d="M104 78V58C104 44.7452 114.745 34 128 34H152C165.255 34 176 44.7452 176 58V78" stroke="#1A1A1A" stroke-width="2" />
+                    <path d="M112 78V60C112 51.1634 119.163 44 128 44H152C160.837 44 168 51.1634 168 60V78" stroke="#B89758" stroke-width="1" />
+                    <!-- Main Structured Silhouette -->
+                    <rect x="42" y="78" width="196" height="122" rx="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+                    <!-- Vertical Leather Straps -->
+                    <rect x="82" y="78" width="12" height="122" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1.1" />
+                    <rect x="186" y="78" width="12" height="122" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1.1" />
+                    <!-- Brushed Champagne Brass Buckles -->
+                    <rect x="80" y="132" width="16" height="18" rx="2" fill="#FFFFFF" stroke="#B89758" stroke-width="1.6" />
+                    <rect x="184" y="132" width="16" height="18" rx="2" fill="#FFFFFF" stroke="#B89758" stroke-width="1.6" />
+                    <!-- Center Clasp -->
+                    <rect x="131" y="106" width="18" height="24" rx="2" fill="#F9F8F6" stroke="#B89758" stroke-width="1.4" />
+                    <circle cx="140" cy="118" r="2.5" fill="#1A1A1A" />
+                    <!-- Base Footing -->
+                    <line x1="56" y1="204" x2="88" y2="204" stroke="#B89758" stroke-width="2" />
+                    <line x1="192" y1="204" x2="224" y2="204" stroke="#B89758" stroke-width="2" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-wideLabel text-noor-gold mb-2">
+                  <span>Full-Grain Box Calf</span>
+                  <span>50 Pieces Worldwide</span>
+                </div>
+                <h3 class="font-serif text-2xl font-medium text-noor-charcoal mb-3">
+                  The Aurelia Structured Weekender
+                </h3>
+                <p class="text-sm text-noor-muted font-light leading-relaxed mb-6">
+                  Hand-stitched in Tuscany from vegetable-tanned Alpine calfskin with solid brushed champagne-brass hardware and suede interior lining.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pricing & Action -->
+            <div class="px-7 sm:px-8 pb-8 pt-4 border-t border-noor-alabaster flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wideLabel text-noor-muted">Acquisition</span>
+                <span class="font-serif text-2xl text-noor-charcoal font-medium">$1,450</span>
+              </div>
+              <button
+                type="button"
+                onclick="openAcquisitionModal('The Aurelia Structured Weekender', '$1,450')"
+                class="rounded-md bg-noor-charcoal text-noor-white px-5 py-3 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300"
+              >
+                Request Acquisition
+              </button>
+            </div>
+          </article>
+
+          <!-- EDITION 02 -->
+          <article class="group flex flex-col justify-between bg-noor-white border border-noor-border rounded-lg overflow-hidden transition-shadow duration-500 hover:shadow-lg">
+            <div>
+              <!-- Image / Bespoke Studio Frame -->
+              <div class="relative aspect-[4/4] bg-noor-alabaster overflow-hidden flex items-center justify-center p-10 border-b border-noor-border">
+                <span class="absolute top-4 left-4 text-[10px] uppercase tracking-wideLabel bg-noor-white/90 text-noor-charcoal px-3 py-1 rounded border border-noor-border">
+                  Edition II &bull; Geneva
+                </span>
+                <div class="edition-zoom w-full h-full flex items-center justify-center">
+                  <!-- Minimalist Horological Desk Chronometer Vector -->
+                  <svg viewBox="0 0 280 240" class="w-full h-full max-w-[220px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calibre N-02 Desk Chronometer">
+                    <!-- Architectural Frame -->
+                    <rect x="66" y="28" width="148" height="176" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+                    <rect x="76" y="38" width="128" height="156" rx="2" stroke="#E8E5DF" stroke-width="1" />
+                    <!-- Bezel -->
+                    <circle cx="140" cy="116" r="52" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1.5" />
+                    <circle cx="140" cy="116" r="45" stroke="#B89758" stroke-width="1" />
+                    <!-- Sub-dial -->
+                    <circle cx="140" cy="138" r="12" stroke="#1A1A1A" stroke-width="0.9" />
+                    <line x1="140" y1="138" x2="146" y2="133" stroke="#B89758" stroke-width="1" />
+                    <!-- Baton Indices -->
+                    <line x1="140" y1="74" x2="140" y2="82" stroke="#1A1A1A" stroke-width="1.5" />
+                    <line x1="98" y1="116" x2="106" y2="116" stroke="#1A1A1A" stroke-width="1.5" />
+                    <line x1="174" y1="116" x2="182" y2="116" stroke="#1A1A1A" stroke-width="1.5" />
+                    <!-- Hands -->
+                    <line x1="140" y1="116" x2="122" y2="96" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="140" y1="116" x2="168" y2="98" stroke="#B89758" stroke-width="1.4" stroke-linecap="round" />
+                    <circle cx="140" cy="116" r="3" fill="#1A1A1A" />
+                    <!-- Base -->
+                    <rect x="54" y="204" width="172" height="10" rx="2" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1.3" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-wideLabel text-noor-gold mb-2">
+                  <span>Manual-Wind 8-Day</span>
+                  <span>25 Pieces Worldwide</span>
+                </div>
+                <h3 class="font-serif text-2xl font-medium text-noor-charcoal mb-3">
+                  Calibre N-02 Table Chronometer
+                </h3>
+                <p class="text-sm text-noor-muted font-light leading-relaxed mb-6">
+                  Housed in monolithic Grade-5 titanium and sapphire crystal with an 8-day mechanical power reserve, regulated in five positions.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pricing & Action -->
+            <div class="px-7 sm:px-8 pb-8 pt-4 border-t border-noor-alabaster flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wideLabel text-noor-muted">Acquisition</span>
+                <span class="font-serif text-2xl text-noor-charcoal font-medium">$2,800</span>
+              </div>
+              <button
+                type="button"
+                onclick="openAcquisitionModal('Calibre N-02 Table Chronometer', '$2,800')"
+                class="rounded-md bg-noor-charcoal text-noor-white px-5 py-3 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300"
+              >
+                Request Acquisition
+              </button>
+            </div>
+          </article>
+
+          <!-- EDITION 03 -->
+          <article class="group flex flex-col justify-between bg-noor-white border border-noor-border rounded-lg overflow-hidden transition-shadow duration-500 hover:shadow-lg">
+            <div>
+              <!-- Image / Bespoke Studio Frame -->
+              <div class="relative aspect-[4/4] bg-noor-alabaster overflow-hidden flex items-center justify-center p-10 border-b border-noor-border">
+                <span class="absolute top-4 left-4 text-[10px] uppercase tracking-wideLabel bg-noor-white/90 text-noor-charcoal px-3 py-1 rounded border border-noor-border">
+                  Edition III &bull; Carrara
+                </span>
+                <div class="edition-zoom w-full h-full flex items-center justify-center">
+                  <!-- Minimalist Sculptural Alabaster & Brass Vessel Vector -->
+                  <svg viewBox="0 0 280 240" class="w-full h-full max-w-[220px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solstice Sculptural Vessel Set">
+                    <!-- Tall Monolith Amphora -->
+                    <path d="M104 42H136L144 74C156 96 158 148 148 196H92C82 148 84 96 96 74L104 42Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+                    <line x1="96" y1="74" x2="144" y2="74" stroke="#B89758" stroke-width="1.4" />
+                    <line x1="87" y1="142" x2="153" y2="142" stroke="#E8E5DF" stroke-width="1" />
+                    <!-- Companion Low Bowl -->
+                    <path d="M148 146H212C212 174 196 196 180 196C164 196 148 174 148 146Z" fill="#F9F8F6" stroke="#1A1A1A" stroke-width="1.5" />
+                    <line x1="148" y1="146" x2="212" y2="146" stroke="#B89758" stroke-width="1.8" />
+                    <!-- Architectural Ground Line -->
+                    <line x1="56" y1="196" x2="228" y2="196" stroke="#1A1A1A" stroke-width="1.2" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-wideLabel text-noor-gold mb-2">
+                  <span>Honed Statuario &amp; Brass</span>
+                  <span>15 Commissions</span>
+                </div>
+                <h3 class="font-serif text-2xl font-medium text-noor-charcoal mb-3">
+                  Solstice Architectural Vessel Suite
+                </h3>
+                <p class="text-sm text-noor-muted font-light leading-relaxed mb-6">
+                  Lathe-turned from single blocks of hand-selected Carrara marble with inlaid 18k champagne-gold leaf accents and custom flight case.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pricing & Action -->
+            <div class="px-7 sm:px-8 pb-8 pt-4 border-t border-noor-alabaster flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wideLabel text-noor-muted">Acquisition</span>
+                <span class="font-serif text-2xl text-noor-charcoal font-medium">$4,200</span>
+              </div>
+              <button
+                type="button"
+                onclick="openAcquisitionModal('Solstice Architectural Vessel Suite', '$4,200')"
+                class="rounded-md bg-noor-charcoal text-noor-white px-5 py-3 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300"
+              >
+                Request Acquisition
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. BRAND STORY & QUALITY PROMISE ("Our Standard")
+         ===================================================================== -->
+    <section id="our-standard" class="py-24 sm:py-32 bg-noor-alabaster border-y border-noor-border">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Left Authoritative Headline & Manifesto -->
+          <div class="lg:col-span-6">
+            <p class="text-[11px] uppercase tracking-brand text-noor-gold font-medium mb-4">
+              Our Standard
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-noor-charcoal leading-[1.12] tracking-tight mb-6">
+              Rejecting Seasonal Excess in Favor of Heirloom Permanence.
+            </h2>
+            <div class="w-16 h-[1px] bg-noor-gold mb-8"></div>
+            <p class="text-base text-noor-muted font-light leading-relaxed mb-6">
+              Noorvellaa was founded on a singular conviction: true luxury requires neither loud emblems nor artificial urgency. Every object bearing our hallmark is conceived to age with dignity across decades.
+            </p>
+            <p class="text-base text-noor-muted font-light leading-relaxed">
+              We partner exclusively with family-owned European ateliers and ethically audited quarries, ensuring fair master-artisan compensation, zero mass-production overstock, and verifiable origin documentation for every patron.
+            </p>
+          </div>
+
+          <!-- Right Key Architectural Metrics & Ethos Ledger -->
+          <div class="lg:col-span-6 bg-noor-white border border-noor-border rounded-lg p-8 sm:p-12">
+            <div class="space-y-8">
+              
+              <div class="pb-8 border-b border-noor-border flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-3xl sm:text-4xl text-noor-charcoal font-medium">100% Traceable</span>
+                  <p class="text-xs uppercase tracking-wideLabel text-noor-gold mt-1">Raw Material Provenance</p>
+                </div>
+                <p class="text-sm text-noor-muted sm:max-w-xs sm:text-right">
+                  Cryptographically logged origin certificates accompanying every leather, alloy, and stone component.
+                </p>
+              </div>
+
+              <div class="pb-8 border-b border-noor-border flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-3xl sm:text-4xl text-noor-charcoal font-medium">48-Hour Dispatch</span>
+                  <p class="text-xs uppercase tracking-wideLabel text-noor-gold mt-1">Insured Armored Air Freight</p>
+                </div>
+                <p class="text-sm text-noor-muted sm:max-w-xs sm:text-right">
+                  White-glove international transit across North America, Europe, and the Gulf with full value coverage.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-3xl sm:text-4xl text-noor-charcoal font-medium">Lifetime Guarantee</span>
+                  <p class="text-xs uppercase tracking-wideLabel text-noor-gold mt-1">Atelier Restoration &amp; Care</p>
+                </div>
+                <p class="text-sm text-noor-muted sm:max-w-xs sm:text-right">
+                  Complimentary structural servicing and conditioning at our Geneva and Dubai client salons.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. GLOBAL DELIVERY & DIRECT CONCIERGE INQUIRY SECTION
+         ===================================================================== -->
+    <section id="global-delivery" class="py-24 sm:py-32 bg-noor-white">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Global Delivery Assurance (6 Columns) -->
+          <div class="lg:col-span-6">
+            <p class="text-[11px] uppercase tracking-brand text-noor-gold font-medium mb-4">
+              Global Delivery
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-noor-charcoal leading-tight mb-6">
+              Seamless Worldwide Courier &amp; Customs Clearance
+            </h2>
+            <p class="text-sm sm:text-base text-noor-muted font-light leading-relaxed mb-8">
+              Whether acquiring from New York, London, Paris, Zurich, Riyadh, or Dubai, Noorvellaa manages all export formalities, duties, and full-value transit insurance under Delivered Duty Paid (DDP) protocol.
+            </p>
+
+            <!-- Regional Transit Timelines -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              <div class="p-5 rounded-lg bg-noor-alabaster border border-noor-border">
+                <span class="block text-[10px] uppercase tracking-wideLabel text-noor-gold font-semibold mb-1">United States</span>
+                <span class="font-serif text-xl text-noor-charcoal">2 – 3 Business Days</span>
+                <span class="block text-xs text-noor-muted mt-1">DHL Express / Malca-Amit</span>
+              </div>
+              <div class="p-5 rounded-lg bg-noor-alabaster border border-noor-border">
+                <span class="block text-[10px] uppercase tracking-wideLabel text-noor-gold font-semibold mb-1">European Union</span>
+                <span class="font-serif text-xl text-noor-charcoal">1 – 2 Business Days</span>
+                <span class="block text-xs text-noor-muted mt-1">Direct Vault Dispatch</span>
+              </div>
+              <div class="p-5 rounded-lg bg-noor-alabaster border border-noor-border">
+                <span class="block text-[10px] uppercase tracking-wideLabel text-noor-gold font-semibold mb-1">GCC &amp; Gulf States</span>
+                <span class="font-serif text-xl text-noor-charcoal">2 – 3 Business Days</span>
+                <span class="block text-xs text-noor-muted mt-1">UAE, KSA, Qatar &amp; Kuwait</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-lg border border-noor-border bg-noor-white flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-wideLabel font-medium text-noor-charcoal">Direct Concierge Desk</p>
+                <p class="text-sm text-noor-muted mt-0.5">Response within 2 business hours &bull; <a href="mailto:support@noorvellaa.com" class="text-noor-charcoal underline decoration-noor-gold underline-offset-4 hover:text-noor-gold transition-colors">support@noorvellaa.com</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimalist Concierge Contact Form (6 Columns) -->
+          <div id="contact" class="lg:col-span-6">
+            <div class="bg-noor-alabaster border border-noor-border rounded-lg p-8 sm:p-10">
+              <p class="text-[11px] uppercase tracking-brand text-noor-gold font-medium mb-2">
+                Private Client Services
+              </p>
+              <h3 class="font-serif text-2xl sm:text-3xl text-noor-charcoal mb-6">
+                Initiate a Private Consultation
+              </h3>
+
+              <form id="concierge-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="client-name" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-2">Full Name</label>
+                    <input
+                      type="text"
+                      id="client-name"
+                      name="name"
+                      required
+                      placeholder="e.g., Alexander Vance"
+                      class="w-full rounded-md bg-noor-white border border-noor-border px-4 py-3 text-sm text-noor-charcoal placeholder:text-noor-muted/50 focus:outline-none focus:border-noor-gold transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label for="client-email" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-2">Email Address</label>
+                    <input
+                      type="email"
+                      id="client-email"
+                      name="email"
+                      required
+                      placeholder="name@domain.com"
+                      class="w-full rounded-md bg-noor-white border border-noor-border px-4 py-3 text-sm text-noor-charcoal placeholder:text-noor-muted/50 focus:outline-none focus:border-noor-gold transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="client-region" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-2">Destination Region</label>
+                  <select
+                    id="client-region"
+                    name="region"
+                    class="w-full rounded-md bg-noor-white border border-noor-border px-4 py-3 text-sm text-noor-charcoal focus:outline-none focus:border-noor-gold transition-colors"
+                  >
+                    <option value="North America (USA / Canada)">North America (USA / Canada)</option>
+                    <option value="European Union & Switzerland">European Union &amp; Switzerland</option>
+                    <option value="Gulf Cooperation Council (UAE / KSA / Qatar)">Gulf Cooperation Council (UAE / KSA / Qatar)</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Asia-Pacific & International">Asia-Pacific &amp; International</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="client-message" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-2">Inquiry or Edition Preference</label>
+                  <textarea
+                    id="client-message"
+                    name="message"
+                    rows="3"
+                    required
+                    placeholder="Specify edition interest, bespoke engraving, or delivery timeline..."
+                    class="w-full rounded-md bg-noor-white border border-noor-border px-4 py-3 text-sm text-noor-charcoal placeholder:text-noor-muted/50 focus:outline-none focus:border-noor-gold transition-colors"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full rounded-md bg-noor-charcoal text-noor-white py-4 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300"
+                >
+                  Transmit Inquiry to Concierge
+                </button>
+
+                <!-- Inline Confirmation Message Box (Replaces any browser alert) -->
+                <div id="concierge-feedback" class="hidden rounded-md bg-noor-white border border-noor-gold p-4 text-xs text-noor-charcoal leading-relaxed"></div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       7. CLEAN FOOTER (Quick Links, Interactive Policy Modals, Contact)
+       ===================================================================== -->
+  <footer class="bg-noor-alabaster border-t border-noor-border pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-noor-border">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <a href="#top" class="inline-block font-serif text-2xl font-medium tracking-brand text-noor-charcoal mb-4">
+            NOORVELLAA
+          </a>
+          <p class="text-sm text-noor-muted font-light leading-relaxed max-w-sm mb-6">
+            An international house dedicated to architectural restraint, ethically sourced raw materials, and enduring craftsmanship.
+          </p>
+          <p class="text-xs text-noor-charcoal">
+            Private Client Desk:
+            <a href="mailto:support@noorvellaa.com" class="text-noor-gold hover:underline ml-1 font-medium">support@noorvellaa.com</a>
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-[11px] uppercase tracking-wideLabel font-semibold text-noor-charcoal mb-4">The House</h4>
+          <ul class="space-y-3 text-sm text-noor-muted">
+            <li><a href="#collections" class="hover:text-noor-charcoal transition-colors">Curated Editions</a></li>
+            <li><a href="#our-standard" class="hover:text-noor-charcoal transition-colors">Our Quality Standard</a></li>
+            <li><a href="#global-delivery" class="hover:text-noor-charcoal transition-colors">Global Insured Delivery</a></li>
+            <li><a href="#contact" class="hover:text-noor-charcoal transition-colors">Concierge Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Governance Policies (Interactive Modals - Zero Dead Links) -->
+        <div class="md:col-span-4">
+          <h4 class="text-[11px] uppercase tracking-wideLabel font-semibold text-noor-charcoal mb-4">Client Governance</h4>
+          <ul class="space-y-3 text-sm text-noor-muted">
+            <li>
+              <button type="button" onclick="openPolicyModal('shipping')" class="hover:text-noor-charcoal transition-colors text-left">
+                Shipping &amp; Insured Courier Policy
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openPolicyModal('refund')" class="hover:text-noor-charcoal transition-colors text-left">
+                Return &amp; Acquisition Refund Policy
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-noor-charcoal transition-colors text-left">
+                Client Confidentiality &amp; Privacy Policy
+              </button>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-noor-muted">
+        <p>&copy; <span id="current-year">2026</span> NOORVELLAA. All rights reserved. Noorvellaa.com</p>
+        <p class="uppercase tracking-wideLabel text-[10px]">Geneva &bull; Dubai &bull; New York</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE MODAL 1: PRIVATE ACQUISITION / RESERVATION DRAWER
+       ===================================================================== -->
+  <div id="acquisition-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-noor-charcoal/50 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="acq-modal-title">
+    <div class="bg-noor-white border border-noor-border rounded-lg max-w-lg w-full p-7 sm:p-10 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeAcquisitionModal()"
+        aria-label="Close Acquisition Modal"
+        class="absolute top-5 right-5 p-2 text-noor-muted hover:text-noor-charcoal transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="text-[10px] uppercase tracking-brand text-noor-gold font-semibold mb-2">Private Acquisition Dossier</p>
+      <h3 id="acq-modal-title" class="font-serif text-2xl sm:text-3xl text-noor-charcoal mb-2">Reserve Edition</h3>
+      <p id="acq-modal-subtitle" class="text-sm text-noor-muted mb-6">Selected Piece &bull; Insured Worldwide Dispatch</p>
+
+      <form id="modal-acquisition-form" class="space-y-4">
+        <input type="hidden" id="modal-piece-name" name="piece" />
+        <div>
+          <label for="modal-patron-name" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-1.5">Patron Name</label>
+          <input
+            type="text"
+            id="modal-patron-name"
+            required
+            placeholder="Full legal name for certificate registry"
+            class="w-full rounded-md bg-noor-alabaster border border-noor-border px-4 py-3 text-sm text-noor-charcoal focus:outline-none focus:border-noor-gold"
+          />
+        </div>
+        <div>
+          <label for="modal-patron-email" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-1.5">Private Email</label>
+          <input
+            type="email"
+            id="modal-patron-email"
+            required
+            placeholder="patron@domain.com"
+            class="w-full rounded-md bg-noor-alabaster border border-noor-border px-4 py-3 text-sm text-noor-charcoal focus:outline-none focus:border-noor-gold"
+          />
+        </div>
+        <div>
+          <label for="modal-settlement" class="block text-[11px] uppercase tracking-wideLabel text-noor-charcoal font-medium mb-1.5">Preferred Settlement Method</label>
+          <select
+            id="modal-settlement"
+            class="w-full rounded-md bg-noor-alabaster border border-noor-border px-4 py-3 text-sm text-noor-charcoal focus:outline-none focus:border-noor-gold"
+          >
+            <option value="Encrypted Card / Apple Pay Link">Encrypted Card / Apple Pay Link (256-Bit)</option>
+            <option value="International Bank Wire (USD / EUR / AED / CHF)">International Bank Wire (USD / EUR / AED / CHF)</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-md bg-noor-charcoal text-noor-white py-3.5 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors duration-300 mt-2"
+        >
+          Confirm Reservation Request
+        </button>
+
+        <div id="modal-acq-feedback" class="hidden rounded-md bg-noor-alabaster border border-noor-gold p-4 text-xs text-noor-charcoal leading-relaxed"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE MODAL 2: CLIENT GOVERNANCE POLICIES (Shipping / Refund / Privacy)
+       ===================================================================== -->
+  <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-noor-charcoal/50 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+    <div class="bg-noor-white border border-noor-border rounded-lg max-w-xl w-full p-7 sm:p-10 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closePolicyModal()"
+        aria-label="Close Policy Modal"
+        class="absolute top-5 right-5 p-2 text-noor-muted hover:text-noor-charcoal transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="text-[10px] uppercase tracking-brand text-noor-gold font-semibold mb-2">Noorvellaa Governance</p>
+      <h3 id="policy-modal-title" class="font-serif text-2xl sm:text-3xl text-noor-charcoal mb-4">Policy Details</h3>
+      <div id="policy-modal-body" class="space-y-4 text-sm text-noor-muted font-light leading-relaxed"></div>
+
+      <div class="mt-8 pt-5 border-t border-noor-border flex justify-end">
+        <button
+          type="button"
+          onclick="closePolicyModal()"
+          class="rounded-md bg-noor-charcoal text-noor-white px-6 py-2.5 text-xs uppercase tracking-wideLabel font-medium hover:bg-noor-gold transition-colors"
+        >
+          Close Document
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: MOBILE MENU, SMOOTH SCROLLING, CONCIERGE & POLICY MODALS
+       ===================================================================== -->
+  <script>
+    // Set current copyright year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. Mobile Navigation Drawer Logic
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileMenu() {
+      mobileMenuDrawer.classList.remove('hidden');
+      menuIconOpen.classList.add('hidden');
+      menuIconClose.classList.remove('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileMenu() {
+      mobileMenuDrawer.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenuDrawer.classList.contains('hidden');
+      if (isHidden) {
+        openMobileMenu();
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // 2. Private Acquisition Modal Logic
+    const acquisitionModal = document.getElementById('acquisition-modal');
+    const acqModalTitle = document.getElementById('acq-modal-title');
+    const acqModalSubtitle = document.getElementById('acq-modal-subtitle');
+    const modalPieceInput = document.getElementById('modal-piece-name');
+    const modalAcqFeedback = document.getElementById('modal-acq-feedback');
+    const modalAcqForm = document.getElementById('modal-acquisition-form');
+
+    function openAcquisitionModal(pieceName, priceLabel) {
+      acqModalTitle.textContent = pieceName;
+      acqModalSubtitle.textContent = `${priceLabel} • Includes Serialized Provenance Dossier & Insured Air Courier`;
+      modalPieceInput.value = `${pieceName} (${priceLabel})`;
+      modalAcqFeedback.classList.add('hidden');
+      modalAcqFeedback.textContent = '';
+      acquisitionModal.classList.remove('hidden');
+      acquisitionModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAcquisitionModal() {
+      acquisitionModal.classList.add('hidden');
+      acquisitionModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modalAcqForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const patronName = document.getElementById('modal-patron-name').value.trim();
+      const patronEmail = document.getElementById('modal-patron-email').value.trim();
+      const piece = modalPieceInput.value;
+
+      if (!patronName || !patronEmail) return;
+
+      modalAcqFeedback.innerHTML = `
+        <strong class="text-noor-charcoal block mb-1">Dossier Registered for ${patronName}</strong>
+        Your private acquisition request for <span class="text-noor-charcoal font-medium">${piece}</span> has been assigned to a Senior Client Advisor. Encrypted settlement instructions have been dispatched to <span class="underline">${patronEmail}</span>.
+      `;
+      modalAcqFeedback.classList.remove('hidden');
+      modalAcqForm.reset();
+    });
+
+    // 3. Policy Modal Content & Logic (Zero Dead Links)
+    const policyModal = document.getElementById('policy-modal');
+    const policyModalTitle = document.getElementById('policy-modal-title');
+    const policyModalBody = document.getElementById('policy-modal-body');
+
+    const policyDocuments = {
+      shipping: {
+        title: 'Shipping & Insured Courier Policy',
+        content: `
+          <p><strong>Global Dispatch Hubs:</strong> All Noorvellaa editions are dispatched directly from our temperature-controlled vaults in Geneva and Milan within 48 hours of settlement confirmation.</p>
+          <p><strong>Delivered Duty Paid (DDP):</strong> Shipments to the United States, European Union, United Kingdom, and GCC states include all import duties, customs clearance, and full-value transit insurance via DHL Express Secure or Malca-Amit armored courier.</p>
+          <p><strong>Signature Protocol:</strong> Every parcel requires adult recipient signature and government-issued identification upon handover.</p>
+        `
+      },
+      refund: {
+        title: 'Return & Acquisition Refund Policy',
+        content: `
+          <p><strong>14-Day Inspection Privilege:</strong> Patrons may inspect their acquired piece in the comfort of their residence for up to 14 calendar days following courier delivery.</p>
+          <p><strong>Condition & Provenance Seals:</strong> Returned pieces must remain in unworn, pristine condition with unbroken atelier security seals, original presentation trunk, and serialized provenance certificate.</p>
+          <p><strong>Bespoke Commissions:</strong> Custom-engraved or made-to-order architectural commissions are final sale once artisan production has commenced. Contact <span class="text-noor-charcoal font-medium">support@noorvellaa.com</span> to arrange an insured return courier.</p>
+        `
+      },
+      privacy: {
+        title: 'Client Confidentiality & Privacy Policy',
+        content: `
+          <p><strong>Strict Patron Discretion:</strong> Noorvellaa never sells, rents, or trades client registries, acquisition histories, or delivery coordinates to third-party marketers.</p>
+          <p><strong>Encrypted Data Architecture:</strong> All communications and settlement links are protected with end-to-end TLS 1.3 and AES-256 encryption compliant with Swiss Federal Act on Data Protection (FADP) and EU GDPR standards.</p>
+          <p><strong>Data Inquiries:</strong> Patrons may request complete record export or deletion at any time by writing to <span class="text-noor-charcoal font-medium">support@noorvellaa.com</span>.</p>
+        `
+      }
+    };
+
+    function openPolicyModal(type) {
+      const doc = policyDocuments[type];
+      if (!doc) return;
+      policyModalTitle.textContent = doc.title;
+      policyModalBody.innerHTML = doc.content;
+      policyModal.classList.remove('hidden');
+      policyModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePolicyModal() {
+      policyModal.classList.add('hidden');
+      policyModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals when clicking backdrop or pressing Escape
+    [acquisitionModal, policyModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeAcquisitionModal();
+          closePolicyModal();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAcquisitionModal();
+        closePolicyModal();
+        closeMobileMenu();
+      }
+    });
+
+    // 4. Concierge Contact Form Submission Handler
+    const conciergeForm = document.getElementById('concierge-form');
+    const conciergeFeedback = document.getElementById('concierge-feedback');
+
+    conciergeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const message = document.getElementById('client-message').value.trim();
+
+      if (!name || !email || !message) {
+        conciergeFeedback.innerHTML = `<span class="text-noor-charcoal font-medium">Please complete your name, email address, and inquiry message so our concierge desk may assist you.</span>`;
+        conciergeFeedback.classList.remove('hidden');
+        return;
+      }
+
+      conciergeFeedback.innerHTML = `
+        <strong class="text-noor-charcoal block mb-1">Inquiry Received — Reference #NV-${Math.floor(1000 + Math.random() * 9000)}</strong>
+        Thank you, ${name}. A dedicated Noorvellaa advisor will respond to <span class="underline">${email}</span> within two business hours.
+      `;
+      conciergeFeedback.classList.remove('hidden');
+      conciergeForm.reset();
+    });
+  </script>
+</body>
+</html>
